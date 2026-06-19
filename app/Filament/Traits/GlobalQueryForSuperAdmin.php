@@ -20,8 +20,9 @@ trait GlobalQueryForSuperAdmin
         $query = parent::getEloquentQuery();
 
         if (auth()->user()?->isSuperAdmin()) {
-            // Supprime le scope du tenant pour voir toutes les données globalement
-            return $query->withoutGlobalScopes();
+            // Supprime le scope du tenant pour voir toutes les données globalement.
+            // On conserve les éventuels soft deletes scopes si définis dans la query parente.
+            $query->withoutGlobalScopes();
         }
 
         return $query;

@@ -76,6 +76,12 @@ class UserResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('name')->label('Nom')->searchable(),
+                Tables\Columns\TextColumn::make('entreprise.nom')
+                    ->label('Entreprise')
+                    ->badge()
+                    ->color('primary')
+                    ->searchable()
+                    ->visible(fn () => auth()->user()?->isSuperAdmin() ?? false),
                 Tables\Columns\TextColumn::make('email')->label('Email')->searchable(),
                 Tables\Columns\TextColumn::make('role')
                     ->label('Rôle')

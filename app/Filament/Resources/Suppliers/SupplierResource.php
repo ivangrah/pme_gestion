@@ -62,6 +62,12 @@ class SupplierResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('nom_fournisseur')->label('Nom Fournisseur')->searchable(),
+                Tables\Columns\TextColumn::make('entreprise.nom')
+                    ->label('Entreprise')
+                    ->badge()
+                    ->color('primary')
+                    ->searchable()
+                    ->visible(fn () => auth()->user()?->isSuperAdmin() ?? false),
                 Tables\Columns\TextColumn::make('telephone')->label('Téléphone'),
                 Tables\Columns\TextColumn::make('solde_fournisseur')
                     ->label('Solde Fournisseur')

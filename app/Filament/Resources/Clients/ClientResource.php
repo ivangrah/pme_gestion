@@ -124,6 +124,12 @@ class ClientResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('nom')->label('Nom')->searchable(),
+                Tables\Columns\TextColumn::make('entreprise.nom')
+                    ->label('Entreprise')
+                    ->badge()
+                    ->color('primary')
+                    ->searchable()
+                    ->visible(fn () => auth()->user()?->isSuperAdmin() ?? false),
                 Tables\Columns\TextColumn::make('telephone')->label('Téléphone')->searchable(),
                 Tables\Columns\TextColumn::make('type_client')
                     ->label('Type / Facturation')

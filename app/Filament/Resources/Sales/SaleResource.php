@@ -128,6 +128,12 @@ class SaleResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('numero_facture')->label('N° Facture')->searchable(),
+                Tables\Columns\TextColumn::make('entreprise.nom')
+                    ->label('Entreprise')
+                    ->badge()
+                    ->color('primary')
+                    ->searchable()
+                    ->visible(fn () => auth()->user()?->isSuperAdmin() ?? false),
                 Tables\Columns\TextColumn::make('client.nom')->label('Client')->searchable(),
                 Tables\Columns\TextColumn::make('total_net')->label('Total Net')->money('XOF'),
                 Tables\Columns\TextColumn::make('montant_paye')->label('Montant Encaissé')->money('XOF'),

@@ -26,6 +26,8 @@ class EntrepriseResource extends Resource
 
     protected static ?int $navigationSort = 1;
 
+    protected static bool $isScopedToTenant = false;
+
     /**
      * Seul le Super Admin peut accéder à cette ressource.
      */

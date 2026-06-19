@@ -105,6 +105,12 @@ class PurchaseResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('numero_achat')->label('N° Approvisionnement')->searchable(),
+                Tables\Columns\TextColumn::make('entreprise.nom')
+                    ->label('Entreprise')
+                    ->badge()
+                    ->color('primary')
+                    ->searchable()
+                    ->visible(fn () => auth()->user()?->isSuperAdmin() ?? false),
                 Tables\Columns\TextColumn::make('supplier.nom_fournisseur')->label('Fournisseur')->searchable(),
                 Tables\Columns\TextColumn::make('total_achat')->label('Total Achat')->money('XOF'),
                 Tables\Columns\TextColumn::make('montant_paye')->label('Montant Réglé')->money('XOF'),

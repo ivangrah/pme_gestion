@@ -84,6 +84,12 @@ class StockMovementResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('product.designation')->label('Produit')->searchable(),
+                Tables\Columns\TextColumn::make('product.entreprise.nom')
+                    ->label('Entreprise')
+                    ->badge()
+                    ->color('primary')
+                    ->searchable()
+                    ->visible(fn () => auth()->user()?->isSuperAdmin() ?? false),
                 Tables\Columns\TextColumn::make('type_mouvement')
                     ->label('Type')
                     ->badge()
