@@ -1,0 +1,371 @@
+/* variables.css */
+:root {
+    /* DEFAULT TO MINIMAL */
+    --bg-primary: #F5F6FA;
+    --bg-secondary: #FFFFFF;
+    --bg-sidebar: #1B2E4B; /* Navy from mockup */
+    --panel-bg: #FFFFFF;
+    --panel-border: #E8E8EC;
+    --accent-primary: #10B981; /* Green accent from mockup */
+    --accent-secondary: #059669;
+    --text-primary: #1A1A2E;
+    --text-secondary: #6B7280;
+    --text-tertiary: #9CA3AF;
+    
+    --success: #10B981;
+    --danger: #EF4444;
+    --warning: #F59E0B;
+    
+    --panel-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    --panel-radius: 12px;
+    --panel-backdrop: none;
+    
+    --sidebar-border: none;
+    
+    --input-bg: #FFFFFF;
+    --input-border: #D1D5DB;
+    --input-radius: 8px;
+    
+    --btn-bg: #4F46E5;
+    --btn-radius: 8px;
+    
+    --table-header-bg: #F3F4F6;
+    --table-row-even: #FAFAFA;
+    --table-row-odd: #FFFFFF;
+    --table-border: #E5E7EB;
+}
+
+body.theme-glass {
+    --bg-primary: #0B3D2E;
+    --bg-secondary: #0D4A36;
+    --bg-sidebar: rgba(0, 0, 0, 0.35); /* Dark instead of white */
+    --panel-bg: rgba(0, 0, 0, 0.25); /* Dark instead of white */
+    --panel-border: rgba(255, 255, 255, 0.08);
+    --accent-primary: #2ECC71;
+    --accent-secondary: #27AE60;
+    --text-primary: #FFFFFF;
+    --text-secondary: rgba(255, 255, 255, 0.65);
+    --text-tertiary: rgba(255, 255, 255, 0.40);
+    
+    --panel-shadow: none;
+    --panel-radius: 16px;
+    --panel-backdrop: blur(16px);
+    
+    --sidebar-border: none;
+    
+    --input-bg: rgba(0, 0, 0, 0.3); /* Dark instead of white */
+    --input-border: rgba(255, 255, 255, 0.15);
+    --input-radius: 8px;
+    
+    --btn-bg: linear-gradient(135deg, #2ECC71, #27AE60);
+    --btn-radius: 10px;
+    
+    --table-header-bg: transparent;
+    --table-row-even: rgba(255, 255, 255, 0.04);
+    --table-row-odd: rgba(255, 255, 255, 0.00);
+    --table-border: rgba(255, 255, 255, 0.08);
+}
+
+/* ========================================================= */
+/* BASE STYLES                                               */
+/* ========================================================= */
+
+body {
+    background: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+body.theme-glass {
+    background: radial-gradient(ellipse at 20% 20%, #1A6B47 0%, #0B3D2E 40%, #0B243D 80%, #071F17 100%) !important;
+    background-attachment: fixed !important;
+}
+
+/* Fix Filament background resets */
+.fi-main {
+    background: transparent !important;
+}
+
+/* Aggressive removal of Filament's Light Mode white backgrounds in Glass mode */
+body.theme-glass .bg-white,
+body.theme-glass .bg-gray-50,
+body.theme-glass .bg-gray-100,
+body.theme-glass [class*='bg-white'] {
+    background-color: transparent !important;
+}
+
+body.theme-glass .fi-input-wrapper,
+body.theme-glass .fi-badge,
+body.theme-glass th,
+body.theme-glass thead,
+body.theme-glass .fi-fo-repeater-item {
+    background: rgba(0, 0, 0, 0.2) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* ========================================================= */
+/* ORBS (GLASSMORPHISM ONLY)                                 */
+/* ========================================================= */
+.theme-orbs {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+body.theme-glass .theme-orbs {
+    display: block;
+}
+
+.orb-1 { position: absolute; top: -10%; left: -10%; width: 450px; height: 450px; background: #1A7A52; filter: blur(80px); opacity: 0.35; border-radius: 50%; }
+.orb-2 { position: absolute; bottom: 10%; right: -5%; width: 300px; height: 300px; background: #1D4ED8; filter: blur(80px); opacity: 0.35; border-radius: 50%; } /* Added Blue Orb */
+.orb-3 { position: absolute; top: 40%; left: 40%; width: 250px; height: 250px; background: #0E7490; filter: blur(80px); opacity: 0.35; border-radius: 50%; } /* Added Cyan/Blue Orb */
+
+/* ========================================================= */
+/* SIDEBAR                                                   */
+/* ========================================================= */
+.fi-sidebar {
+    background: var(--bg-sidebar) !important;
+    border-right: var(--sidebar-border) !important;
+    backdrop-filter: var(--panel-backdrop) !important;
+}
+
+.fi-sidebar-item-label, .fi-sidebar-item-icon {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.fi-sidebar-group-label {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.fi-sidebar-item-active .fi-sidebar-item-label, 
+.fi-sidebar-item-active .fi-sidebar-item-icon {
+    color: var(--accent-primary) !important;
+}
+
+/* Active / Hover Backgrounds */
+body.theme-glass .fi-sidebar-item-active > .fi-sidebar-item-btn,
+body.theme-glass .fi-sidebar-item-btn:hover,
+body.theme-glass .fi-sidebar-item-active > a,
+body.theme-glass a.fi-sidebar-item-btn:hover,
+body.theme-minimal .fi-sidebar-item-active > .fi-sidebar-item-btn,
+body.theme-minimal .fi-sidebar-item-btn:hover,
+body.theme-minimal .fi-sidebar-item-active > a,
+body.theme-minimal a.fi-sidebar-item-btn:hover {
+    background-color: rgba(255, 255, 255, 0.9) !important;
+    background: rgba(255, 255, 255, 0.9) !important;
+    border-radius: 8px !important;
+}
+
+/* Active / Hover Text (Dark/Black) */
+body.theme-glass .fi-sidebar-item-active .fi-sidebar-item-label,
+body.theme-glass .fi-sidebar-item-active .fi-sidebar-item-icon,
+body.theme-glass .fi-sidebar-item-btn:hover .fi-sidebar-item-label,
+body.theme-glass .fi-sidebar-item-btn:hover .fi-sidebar-item-icon,
+body.theme-minimal .fi-sidebar-item-active .fi-sidebar-item-label,
+body.theme-minimal .fi-sidebar-item-active .fi-sidebar-item-icon,
+body.theme-minimal .fi-sidebar-item-btn:hover .fi-sidebar-item-label,
+body.theme-minimal .fi-sidebar-item-btn:hover .fi-sidebar-item-icon {
+    color: #1A1A2E !important; /* Dark text (black/dark gray) */
+}
+
+body.theme-minimal .fi-btn-primary {
+    background: var(--accent-primary) !important;
+}
+
+/* ========================================================= */
+/* TOPBAR                                                    */
+/* ========================================================= */
+.fi-topbar {
+    background: var(--panel-bg) !important;
+    border-bottom: 1px solid var(--panel-border) !important;
+    backdrop-filter: var(--panel-backdrop) !important;
+}
+
+/* Thème Corporate : Barre de navigation verte */
+body:not(.theme-glass) .fi-topbar,
+body:not(.theme-glass) .fi-simple-layout-header {
+    background: #059669 !important; /* Vert Corporate (Emerald) */
+    border-bottom: none !important;
+}
+
+/* Rendre les icônes et textes natifs de la topbar blancs */
+body:not(.theme-glass) .fi-topbar .fi-icon-btn-icon,
+body:not(.theme-glass) .fi-topbar .fi-user-avatar,
+body:not(.theme-glass) .fi-topbar-item-label,
+body:not(.theme-glass) .fi-topbar .text-gray-500,
+body:not(.theme-glass) .fi-topbar .text-gray-700,
+body:not(.theme-glass) .fi-simple-layout-header .fi-icon-btn-icon,
+body:not(.theme-glass) .fi-simple-layout-header .fi-user-avatar,
+body:not(.theme-glass) .fi-simple-layout-header .text-gray-500,
+body:not(.theme-glass) .fi-simple-layout-header .text-gray-700 {
+    color: #ffffff !important;
+}
+
+/* Arrondir légèrement le logo de l'entreprise */
+.fi-logo img, .fi-logo svg, .fi-topbar .fi-logo {
+    border-radius: 8px !important;
+}
+
+/* ========================================================= */
+/* PANELS, CARDS, STATS OVERVIEW                             */
+/* ========================================================= */
+.fi-wi-stats-overview-stat,
+.fi-wi-widget,
+.fi-ta-ctn,
+.fi-section,
+.fi-modal-window,
+.fi-dropdown-panel,
+.fi-simple-main {
+    background: var(--panel-bg) !important;
+    backdrop-filter: var(--panel-backdrop) !important;
+    border: 1px solid var(--panel-border) !important;
+    border-radius: var(--panel-radius) !important;
+    box-shadow: var(--panel-shadow) !important;
+}
+
+.fi-ta-ctn header, .fi-section-header, .fi-simple-header {
+    border-bottom: 1px solid var(--panel-border) !important;
+}
+
+/* Modifier la couleur du panier d'articles (Repeater) en gris au lieu de blanc */
+.fi-fo-repeater-item {
+    background-color: #F3F4F6 !important; /* Gris clair */
+    border: 1px solid #E5E7EB !important;
+}
+body.theme-glass .fi-fo-repeater-item {
+    background-color: rgba(255, 255, 255, 0.1) !important; /* Gris/Translucide pour Glassmorphism */
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+h1, h2, h3, h4, h5, h6, label, .fi-fo-field-wrp-label,
+.text-gray-900, .text-gray-800, .text-gray-700, .text-gray-600, .text-gray-950,
+.dark\:text-white, .dark\:text-gray-100, .dark\:text-gray-200, .dark\:text-gray-300 {
+    color: var(--text-primary) !important;
+}
+
+p, span, .text-gray-500, .text-gray-400, .text-gray-300,
+.dark\:text-gray-400, .dark\:text-gray-500 {
+    color: var(--text-secondary) !important;
+}
+
+/* ========================================================= */
+/* TABLES                                                    */
+/* ========================================================= */
+.fi-ta-header, .fi-ta-header-cell {
+    background: var(--table-header-bg) !important;
+    color: var(--text-primary) !important;
+}
+
+.fi-ta-row:nth-child(even) {
+    background: var(--table-row-even) !important;
+}
+
+.fi-ta-row:nth-child(odd) {
+    background: var(--table-row-odd) !important;
+}
+
+td, th, .fi-ta-row {
+    border-color: var(--table-border) !important;
+    color: var(--text-primary) !important;
+}
+
+/* ========================================================= */
+/* BUTTONS                                                   */
+/* ========================================================= */
+.fi-btn-primary {
+    background: var(--btn-bg) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: var(--btn-radius) !important;
+}
+
+/* ========================================================= */
+/* INPUTS                                                    */
+/* ========================================================= */
+.fi-input, .fi-select, .fi-textarea {
+    background: var(--input-bg) !important;
+    border: 1px solid var(--input-border) !important;
+    color: var(--text-primary) !important;
+    border-radius: var(--input-radius) !important;
+}
+
+/* Forcer les placeholders et textes des champs (Demande utilisateur) */
+body.theme-glass input::placeholder,
+body.theme-glass textarea::placeholder,
+body.theme-glass .fi-select-input::placeholder {
+    color: #000000 !important;
+    opacity: 0.8 !important;
+}
+
+body.theme-glass .fi-input, 
+body.theme-glass .fi-select, 
+body.theme-glass .fi-textarea,
+body.theme-glass input,
+body.theme-glass select,
+body.theme-glass .choices__input {
+    color: #000000 !important;
+}
+
+body.theme-glass .fi-input-wrapper,
+body.theme-glass .fi-select-input {
+    background: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* Force les éléments internes du Select à être transparents pour laisser voir le fond du wrapper */
+body.theme-glass .choices__inner,
+body.theme-glass .choices__list,
+body.theme-glass .choices__list--single,
+body.theme-glass .fi-select > div,
+body.theme-glass .fi-select button,
+body.theme-glass button[role="combobox"] {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+}
+
+body.theme-glass .choices[data-type*="select-one"] .choices__inner {
+    padding-bottom: 0px !important;
+}
+
+/* CHART TOGGLING */
+body.theme-glass .app-filament-widgets-minimal-sales-chart,
+body.theme-glass .app-filament-widgets-minimal-project-chart {
+    display: none !important;
+}
+
+body.theme-minimal .app-filament-widgets-glass-sales-chart,
+body.theme-minimal .app-filament-widgets-glass-project-chart {
+    display: none !important;
+}
+
+/* ========================================================= */
+/* DARK MODE OVERRIDES                                       */
+/* ========================================================= */
+html.dark body:not(.theme-glass) {
+    /* Minimal Dark Mode */
+    --bg-primary: #111827;
+    --bg-secondary: #1F2937;
+    --bg-sidebar: #0B0F19;
+    --panel-bg: #1F2937;
+    --panel-border: #374151;
+    --text-primary: #F9FAFB;
+    --text-secondary: #9CA3AF;
+    --table-header-bg: #374151;
+    --table-row-even: #1F2937;
+    --table-row-odd: #111827;
+    --table-border: #374151;
+    --input-bg: #111827;
+    --input-border: #4B5563;
+}
+
+html.dark body.theme-glass {
+    /* Glassmorphism Darker Mode */
+    --bg-sidebar: rgba(0, 0, 0, 0.5);
+    --panel-bg: rgba(0, 0, 0, 0.4);
+    --panel-border: rgba(255, 255, 255, 0.04);
+    --input-bg: rgba(0, 0, 0, 0.5);
+    background: radial-gradient(ellipse at 20% 20%, #0B2B1E 0%, #020C09 40%, #010A14 80%, #000000 100%) !important;
+}

@@ -65,7 +65,7 @@ class ProductResource extends Resource
                             ->searchable()
                             ->preload(),
                     ]),
-                ])->columnSpan(2),
+                ])->columnSpan(['sm' => 12, 'lg' => 8]),
                 Section::make()->schema([
                     Forms\Components\TextInput::make('prix_achat')
                         ->label("Prix d'Achat")
@@ -91,8 +91,8 @@ class ProductResource extends Resource
                         ->label('Taux de TVA (%)')
                         ->numeric()
                         ->default(18.00),
-                ])->columnSpan(1),
-            ])->columns(3);
+                ])->columnSpan(['sm' => 12, 'lg' => 4]),
+            ])->columns(12);
     }
 
     public static function table(Table $table): Table

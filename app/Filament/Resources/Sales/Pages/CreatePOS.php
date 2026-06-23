@@ -20,22 +20,8 @@ class CreatePOS extends CreateRecord
 
     protected function mutateFormDataBeforeCreate(array $data): array
     {
-        // Re-calculer les totaux pour garantir la cohérence des données côté serveur
-        $brut = 0;
-        foreach ($data['items'] ?? [] as $item) {
-            $brut += (float) ($item['quantite'] ?? 0) * (float) ($item['prix_unitaire_facture'] ?? 0);
-        }
-        $data['total_brut'] = $brut;
-
-        $remise = (float) ($data['remise'] ?? 0);
-        $data['total_net'] = max(0, $brut - $remise);
-
-        if ($data['statut_paiement'] === 'PAYE') {
-            $data['montant_paye'] = $data['total_net'];
-        } elseif ($data['statut_paiement'] === 'CREDIT') {
-            $data['montant_paye'] = 0;
-        }
-
+        // On fait confiance aux totaux calculés en frontend (via dehydrated)
+        // car $data['items'] est vide ici à cause de la relation "items" gérée par Filament.
         return $data;
     }
 

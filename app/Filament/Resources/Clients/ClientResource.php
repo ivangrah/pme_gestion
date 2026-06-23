@@ -44,6 +44,7 @@ class ClientResource extends Resource
     {
         return $form
             ->schema([
+                \Filament\Schemas\Components\Section::make()->schema([
                 Forms\Components\TextInput::make('nom')
                     ->label('Nom / Raison Sociale')
                     ->required(),
@@ -116,6 +117,7 @@ class ClientResource extends Resource
                     ])
                     ->visible(fn (Get $get, $context) => $context === 'create' && $get('type_client') === 'CREDIT' && (float) $get('initial_payment') > 0)
                     ->required(fn (Get $get) => (float) $get('initial_payment') > 0),
+                ])->columns(['sm' => 1, 'md' => 2]),
             ]);
     }
 

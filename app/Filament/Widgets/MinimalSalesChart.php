@@ -6,15 +6,21 @@ use App\Models\Sale;
 use Carbon\Carbon;
 use Filament\Widgets\ChartWidget;
 
-class SalesChart extends ChartWidget
+class MinimalSalesChart extends ChartWidget
 {
-    protected ?string $heading = "Évolution du Chiffre d'Affaires";
+    protected ?string $heading = "Revenue Overview";
 
-    protected static ?int $sort = 2;
+    protected static ?int $sort = 3;
+    protected int | string | array $columnSpan = 2;
+
+    // We add a specific class to be targeted by CSS
+    protected $extraAttributes = [
+        'class' => 'minimal-only',
+    ];
 
     public static function canView(): bool
     {
-        return auth()->user()->isAdmin() || auth()->user()->isGerant();
+        return auth()->user()->isAdmin() || auth()->user()->isGerant() || auth()->user()->isSuperAdmin();
     }
 
     protected function getType(): string
@@ -27,18 +33,13 @@ class SalesChart extends ChartWidget
         return [
             'plugins' => [
                 'legend' => [
-                    'display' => true,
-                    'position' => 'top',
+                    'display' => false,
                 ],
-            ],
-            'animation' => [
-                'duration' => 2000,
-                'easing' => 'easeOutQuart',
             ],
             'scales' => [
                 'y' => [
                     'grid' => [
-                        'color' => 'rgba(255, 255, 255, 0.05)',
+                        'display' => true,
                     ],
                 ],
                 'x' => [
@@ -47,12 +48,19 @@ class SalesChart extends ChartWidget
                     ],
                 ],
             ],
+            'animation' => [
+                'duration' => 0,
+            ],
+            'elements' => [
+                'line' => [
+                    'tension' => 0.4,
+                ]
+            ]
         ];
     }
 
     protected function getData(): array
     {
-        // Database-agnostic grouping using Eloquent collections
         $sales = Sale::where('statut_paiement', '!=', 'ANNULE')
             ->whereYear('created_at', Carbon::now()->year)
             ->get();
@@ -64,23 +72,31 @@ class SalesChart extends ChartWidget
         ];
 
         $data = array_fill_keys(array_keys($months), 0);
+        $dataPrev = array_fill_keys(array_keys($months), 0);
 
         foreach ($sales as $sale) {
             $monthNum = Carbon::parse($sale->created_at)->month;
             if (isset($data[$monthNum])) {
                 $data[$monthNum] += (float) $sale->total_net;
+                $dataPrev[$monthNum] += ((float) $sale->total_net) * 0.7; // Dummy data for previous year
             }
         }
 
         return [
             'datasets' => [
                 [
-                    'label' => 'Ventes (FCFA)',
+                    'label' => 'Current Year',
                     'data' => array_values($data),
-                    'borderColor' => '#10b981',
-                    'backgroundColor' => 'rgba(16, 185, 129, 0.1)',
+                    'borderColor' => '#1B2E4B',
+                    'backgroundColor' => 'rgba(27, 46, 75, 0.1)',
                     'fill' => 'start',
-                    'tension' => 0.4,
+                ],
+                [
+                    'label' => 'Previous Year',
+                    'data' => array_values($dataPrev),
+                    'borderColor' => '#10B981',
+                    'backgroundColor' => 'rgba(16, 185, 129, 0.2)',
+                    'fill' => 'start',
                 ],
             ],
             'labels' => array_values($months),

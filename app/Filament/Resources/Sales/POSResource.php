@@ -252,7 +252,8 @@ class POSResource extends Resource
                         ->label('Total Brut (FCFA)')
                         ->numeric()
                         ->default(0.00)
-                        ->readOnly(),
+                        ->readOnly()
+                        ->dehydrated(),
 
                     Forms\Components\TextInput::make('remise')
                         ->label('Remise (FCFA)')
@@ -265,14 +266,16 @@ class POSResource extends Resource
                         ->label('Total Net (FCFA)')
                         ->numeric()
                         ->default(0.00)
-                        ->readOnly(),
+                        ->readOnly()
+                        ->dehydrated(),
 
                     Forms\Components\TextInput::make('montant_paye')
                         ->label('Montant Encaissé (FCFA)')
                         ->numeric()
                         ->default(0.00)
                         ->live()
-                        ->readOnly(fn (Get $get) => in_array($get('statut_paiement'), ['PAYE', 'CREDIT'])),
+                        ->readOnly(fn (Get $get) => in_array($get('statut_paiement'), ['PAYE', 'CREDIT']))
+                        ->dehydrated(),
                 ])->columns(4)->columnSpanFull(),
             ]);
     }

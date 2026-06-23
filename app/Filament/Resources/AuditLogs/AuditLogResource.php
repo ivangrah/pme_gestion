@@ -30,6 +30,21 @@ class AuditLogResource extends Resource
         return in_array($role, ['super_admin', 'admin', 'gerant']);
     }
 
+    public static function canCreate(): bool
+    {
+        return false;
+    }
+
+    public static function canEdit($record): bool
+    {
+        return false;
+    }
+
+    public static function canDelete($record): bool
+    {
+        return false;
+    }
+
     public static function form(Schema $form): Schema
     {
         return $form; // Pas de formulaire pour les logs (lecture seule)

@@ -43,6 +43,7 @@ class SupplierResource extends Resource
     {
         return $form
             ->schema([
+                \Filament\Schemas\Components\Section::make()->schema([
                 Forms\Components\TextInput::make('nom_fournisseur')
                     ->label('Raison Sociale / Nom')
                     ->required(),
@@ -54,6 +55,7 @@ class SupplierResource extends Resource
                     ->numeric()
                     ->prefix('FCFA')
                     ->default(0.00),
+                ])->columns(['sm' => 1, 'md' => 2]),
             ]);
     }
 

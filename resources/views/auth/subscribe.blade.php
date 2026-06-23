@@ -8,11 +8,93 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0F4A86',
+                        'navy-dark': '#0a3460',
+                        emerald: '#00A651',
+                        'emerald-dark': '#008c44',
+                    },
+                    fontFamily: {
+                        outfit: ['Outfit', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
     <style>
         body {
             font-family: 'Outfit', sans-serif;
-            background: radial-gradient(circle at 10% 20%, rgb(15, 23, 42) 0%, rgb(9, 13, 26) 90%);
+            transition: background-color 0.3s, color 0.3s;
         }
+        
+        /* ============================================
+           CORPORATE THEME
+           ============================================ */
+        body.theme-minimal {
+            background: #f0f4f8;
+            color: #1e293b;
+        }
+        body.theme-minimal.dark {
+            background: #0f172a;
+            color: #f1f5f9;
+        }
+
+        /* ============================================
+           GLASSMORPHISM THEME
+           ============================================ */
+        body.theme-glass {
+            background: linear-gradient(135deg, #e8f0fe 0%, #d4f5e2 50%, #f0e6ff 100%);
+            background-attachment: fixed;
+            color: #1e293b;
+        }
+        body.theme-glass.dark {
+            background: radial-gradient(ellipse at 20% 20%, #1A6B47 0%, #0B3D2E 40%, #0B243D 80%, #071F17 100%);
+            background-attachment: fixed;
+            color: #e2e8f0;
+        }
+        
+        /* THEME GLOWS (ORBS) */
+        .theme-glows { display: none; }
+        body.theme-glass .theme-glows { display: block; }
+        
+        /* CARD STYLES BASED ON THEME */
+        body.theme-glass .theme-card {
+            background: rgba(255, 255, 255, 0.45) !important;
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.4) !important;
+            box-shadow: 0 25px 50px rgba(15, 74, 134, 0.1) !important;
+        }
+        body.theme-glass.dark .theme-card {
+            background: rgba(255,255,255,0.08) !important;
+            border: 1px solid rgba(255,255,255,0.15) !important;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3) !important;
+        }
+        
+        body.theme-minimal .theme-card {
+            background: white !important;
+            border: 1px solid #e2e8f0 !important;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1) !important;
+        }
+        body.theme-minimal.dark .theme-card {
+            background: #1e293b !important;
+            border: 1px solid #334155 !important;
+            box-shadow: none !important;
+        }
+        
+        /* FIX TEXT CONTRAST IN LISTS */
+        body.theme-minimal .text-slate-300 { color: #475569 !important; }
+        body.theme-minimal .text-slate-600 { color: #94a3b8 !important; }
+        body.theme-minimal .text-slate-500 { color: #64748b !important; }
+        
+        body.theme-glass:not(.dark) .text-slate-300 { color: #334155 !important; }
+        body.theme-glass:not(.dark) .text-slate-600 { color: #64748b !important; }
+        body.theme-glass:not(.dark) .text-slate-500 { color: #475569 !important; }
         .glow { box-shadow: 0 0 40px rgba(16, 185, 129, 0.15); }
         .glow-gold { box-shadow: 0 0 40px rgba(234, 179, 8, 0.15); }
         .glow-purple { box-shadow: 0 0 40px rgba(147, 51, 234, 0.15); }
@@ -40,6 +122,10 @@
         .animate-delay-2 { animation-delay: 0.3s; }
         .animate-delay-3 { animation-delay: 0.45s; }
         .progress-bar { animation: progress-fill 3s ease-in-out forwards; }
+        
+        /* Hide everything until JS applies the theme */
+        body.loading * { visibility: hidden; }
+        body.loading { visibility: visible; }
     </style>
 </head>
 <body class="text-slate-200 min-h-screen flex flex-col"
@@ -80,6 +166,91 @@
           }
       }">
 
+    {{-- FLOATING CONTROL PANEL --}}
+    <div class="fixed top-6 right-6 z-50 flex items-center space-x-3 bg-white/95 dark:bg-gray-800/90 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-xl border border-gray-200/50 dark:border-gray-700/50 transition-all duration-300">
+        <!-- Theme Selection -->
+        <div class="flex items-center space-x-1.5 border-r border-gray-200 dark:border-gray-700 pr-3">
+            <button onclick="switchRegisterTheme('minimal')" 
+                    id="btn-theme-minimal"
+                    class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all duration-205 flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-[#00A651]"></span>
+                Corporate
+            </button>
+            <button onclick="switchRegisterTheme('glass')" 
+                    id="btn-theme-glass"
+                    class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all duration-205 flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+                Glassmorphism
+            </button>
+        </div>
+        
+        <!-- Dark Mode Toggle -->
+        <button onclick="toggleRegisterDarkMode()" 
+                class="p-2 rounded-xl text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200"
+                title="Basculer le mode sombre">
+            <i id="dark-icon" class="fa-solid fa-moon"></i>
+        </button>
+    </div>
+
+    <script>
+        function getThemeCookie() {
+            const match = document.cookie.match(/(^|;\s*)pme_theme=([^;]*)/);
+            return match ? decodeURIComponent(match[2]) : 'minimal';
+        }
+        function getDarkModeCookie() {
+            const match = document.cookie.match(/(^|;\s*)pme_dark_mode=([^;]*)/);
+            return match ? decodeURIComponent(match[2]) === '1' : false;
+        }
+        function switchRegisterTheme(theme) {
+            document.cookie = "pme_theme=" + encodeURIComponent(theme) + "; path=/; max-age=" + (365*24*60*60);
+            window.location.reload();
+        }
+        function toggleRegisterDarkMode() {
+            const nextMode = !getDarkModeCookie();
+            document.cookie = "pme_dark_mode=" + (nextMode ? "1" : "0") + "; path=/; max-age=" + (365*24*60*60);
+            window.location.reload();
+        }
+
+        const currentTheme = getThemeCookie();
+        const isDarkMode = getDarkModeCookie();
+        const body = document.body;
+        body.classList.remove('loading');
+        
+        if (currentTheme === 'glass') {
+            body.classList.add('theme-glass');
+        } else {
+            body.classList.add('theme-minimal');
+        }
+
+        if (isDarkMode) {
+            body.classList.add('dark');
+            document.documentElement.classList.add('dark');
+        } else {
+            body.classList.remove('dark');
+            document.documentElement.classList.remove('dark');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const btnCorp = document.getElementById('btn-theme-minimal');
+            const btnGlass = document.getElementById('btn-theme-glass');
+            const darkIcon = document.getElementById('dark-icon');
+            
+            if (currentTheme === 'minimal') {
+                btnCorp.classList.add('bg-[#0F4A86]', 'text-gray-900 dark:text-white', 'shadow-md');
+                btnGlass.classList.add('text-gray-600', 'dark:text-gray-300', 'hover:bg-gray-100', 'dark:hover:bg-gray-700');
+            } else {
+                btnGlass.classList.add('bg-white/80', 'backdrop-blur-sm', 'text-black', 'shadow-sm', 'border', 'border-white/50');
+                btnCorp.classList.add('text-gray-600', 'dark:text-gray-900 dark:text-white', 'hover:bg-gray-100', 'dark:hover:bg-gray-700');
+            }
+            
+            if (isDarkMode) {
+                darkIcon.className = "fa-solid fa-sun text-amber-400";
+            } else {
+                darkIcon.className = "fa-solid fa-moon text-gray-500";
+            }
+        });
+    </script>
+
     <!-- Header -->
     <header class="container mx-auto px-6 py-6 flex justify-between items-center relative z-10">
         <a href="/" class="flex items-center space-x-3">
@@ -117,9 +288,12 @@
     </div>
 
     <main class="flex-grow container mx-auto px-6 py-8 relative">
-        <!-- Background glow -->
-        <div class="absolute top-1/4 left-1/3 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute bottom-1/4 right-1/4 w-72 h-72 bg-purple-500/5 rounded-full blur-3xl pointer-events-none"></div>
+        <!-- Background glows (Only visible in Glass theme) -->
+        <div class="theme-glows">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-emerald-500/20 dark:bg-emerald-500/30 rounded-full blur-[100px] pointer-events-none"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-blue-500/20 dark:bg-blue-500/20 rounded-full blur-[100px] pointer-events-none"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 bg-purple-500/10 dark:bg-purple-500/20 rounded-full blur-[80px] pointer-events-none"></div>
+        </div>
 
         <!-- Progress Steps -->
         <div class="max-w-md mx-auto mb-10 relative z-10">
@@ -153,26 +327,26 @@
         <!-- ==================== STEP 1: Choose Plan ==================== -->
         <div x-show="step === 1" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 transform translate-y-4" x-transition:enter-end="opacity-100 transform translate-y-0" class="relative z-10">
             <div class="text-center mb-10">
-                <h1 class="text-3xl md:text-4xl font-bold text-white mb-3">Choisissez votre plan</h1>
-                <p class="text-slate-400 max-w-lg mx-auto">Sélectionnez l'abonnement qui correspond aux besoins de votre entreprise. Tous les plans incluent les mises à jour et le support.</p>
+                <h1 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-3">Choisissez votre plan</h1>
+                <p class="text-gray-500 dark:text-slate-400 max-w-lg mx-auto">Sélectionnez l'abonnement qui correspond aux besoins de votre entreprise. Tous les plans incluent les mises à jour et le support.</p>
             </div>
 
             <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
 
                 <!-- STARTER -->
-                <div class="plan-card bg-slate-900/60 backdrop-blur-xl border border-slate-800 rounded-2xl p-6 relative cursor-pointer glow opacity-0 animate-fade-in-up"
+                <div class="plan-card theme-card rounded-2xl p-6 relative cursor-pointer glow opacity-0 animate-fade-in-up"
                      :class="selectedPlan === 'STARTER' ? 'selected border-emerald-500/50' : ''"
                      @click="selectPlan('STARTER', 'Starter', '5 000')">
                     <div class="mb-6">
                         <div class="inline-flex items-center justify-center w-12 h-12 bg-emerald-500/10 rounded-xl mb-4">
                             <i class="fa-solid fa-seedling text-xl text-emerald-400"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-white">Starter</h3>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Starter</h3>
                         <p class="text-slate-500 text-sm mt-1">Idéal pour démarrer</p>
                     </div>
                     <div class="mb-6">
-                        <span class="text-4xl font-extrabold text-white">5 000</span>
-                        <span class="text-slate-400 text-sm ml-1">FCFA/mois</span>
+                        <span class="text-4xl font-extrabold text-gray-900 dark:text-white">5 000</span>
+                        <span class="text-gray-500 dark:text-slate-400 text-sm ml-1">FCFA/mois</span>
                     </div>
                     <ul class="space-y-3 mb-8 text-sm">
                         <li class="flex items-center text-slate-300"><i class="fa-solid fa-check text-emerald-400 mr-2.5 text-xs"></i>1 Poste de caisse</li>
@@ -188,7 +362,7 @@
                 </div>
 
                 <!-- PRO (Featured) -->
-                <div class="plan-card bg-slate-900/60 backdrop-blur-xl border-2 border-amber-500/40 rounded-2xl p-6 relative cursor-pointer glow-gold opacity-0 animate-fade-in-up animate-delay-1"
+                <div class="plan-card theme-card rounded-2xl p-6 relative cursor-pointer glow-gold opacity-0 animate-fade-in-up animate-delay-1"
                      :class="selectedPlan === 'PRO' ? 'selected border-amber-500' : ''"
                      @click="selectPlan('PRO', 'Pro', '15 000')">
                     <!-- Popular badge -->
@@ -201,17 +375,17 @@
                         <div class="inline-flex items-center justify-center w-12 h-12 bg-amber-500/10 rounded-xl mb-4">
                             <i class="fa-solid fa-bolt text-xl text-amber-400"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-white">Pro</h3>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Pro</h3>
                         <p class="text-slate-500 text-sm mt-1">Pour les PME en croissance</p>
                     </div>
                     <div class="mb-6">
-                        <span class="text-4xl font-extrabold text-white">15 000</span>
-                        <span class="text-slate-400 text-sm ml-1">FCFA/mois</span>
+                        <span class="text-4xl font-extrabold text-gray-900 dark:text-white">15 000</span>
+                        <span class="text-gray-500 dark:text-slate-400 text-sm ml-1">FCFA/mois</span>
                     </div>
                     <ul class="space-y-3 mb-8 text-sm">
                         <li class="flex items-center text-slate-300"><i class="fa-solid fa-check text-amber-400 mr-2.5 text-xs"></i>3 Postes de caisse</li>
                         <li class="flex items-center text-slate-300"><i class="fa-solid fa-check text-amber-400 mr-2.5 text-xs"></i>Multi-dépôts illimités</li>
-                        <li class="flex items-center text-slate-300"><i class="fa-solid fa-check text-amber-400 mr-2.5 text-xs"></i>Produits illimités</li>
+                        <li class="flex items-center text-slate-300"><i class="fa-solid fa-check text-amber-400 mr-2.5, text-xs"></i>Produits illimités</li>
                         <li class="flex items-center text-slate-300"><i class="fa-solid fa-check text-amber-400 mr-2.5 text-xs"></i>5 Utilisateurs</li>
                         <li class="flex items-center text-slate-300"><i class="fa-solid fa-check text-amber-400 mr-2.5 text-xs"></i>Rapports détaillés</li>
                         <li class="flex items-center text-slate-300"><i class="fa-solid fa-check text-amber-400 mr-2.5 text-xs"></i>Support prioritaire</li>
@@ -222,19 +396,19 @@
                 </div>
 
                 <!-- ENTERPRISE -->
-                <div class="plan-card bg-slate-900/60 backdrop-blur-xl border border-purple-500/30 rounded-2xl p-6 relative cursor-pointer glow-purple opacity-0 animate-fade-in-up animate-delay-2"
+                <div class="plan-card theme-card rounded-2xl p-6 relative cursor-pointer glow-purple opacity-0 animate-fade-in-up animate-delay-2"
                      :class="selectedPlan === 'ENTERPRISE' ? 'selected border-purple-500' : ''"
                      @click="selectPlan('ENTERPRISE', 'Enterprise', '35 000')">
                     <div class="mb-6">
                         <div class="inline-flex items-center justify-center w-12 h-12 bg-purple-500/10 rounded-xl mb-4">
                             <i class="fa-solid fa-building text-xl text-purple-400"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-white">Enterprise</h3>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Enterprise</h3>
                         <p class="text-slate-500 text-sm mt-1">Solution complète illimitée</p>
                     </div>
                     <div class="mb-6">
-                        <span class="text-4xl font-extrabold text-white">35 000</span>
-                        <span class="text-slate-400 text-sm ml-1">FCFA/mois</span>
+                        <span class="text-4xl font-extrabold text-gray-900 dark:text-white">35 000</span>
+                        <span class="text-gray-500 dark:text-slate-400 text-sm ml-1">FCFA/mois</span>
                     </div>
                     <ul class="space-y-3 mb-8 text-sm">
                         <li class="flex items-center text-slate-300"><i class="fa-solid fa-check text-purple-400 mr-2.5 text-xs"></i>Caisses illimitées</li>
@@ -263,8 +437,8 @@
                         </div>
                         <div class="absolute inset-0 w-20 h-20 rounded-full border-4 border-transparent border-t-emerald-500 animate-spin"></div>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-2">Traitement du paiement...</h3>
-                    <p class="text-slate-400 text-sm mb-6">Veuillez patienter, sécurisation de la transaction en cours</p>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Traitement du paiement...</h3>
+                    <p class="text-gray-500 dark:text-slate-400 text-sm mb-6">Veuillez patienter, sécurisation de la transaction en cours</p>
                     <div class="w-64 h-2 bg-slate-800 rounded-full mx-auto overflow-hidden">
                         <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full progress-bar"></div>
                     </div>
@@ -272,12 +446,12 @@
             </div>
 
             <div class="text-center mb-8">
-                <h2 class="text-2xl font-bold text-white mb-2">Finaliser votre paiement</h2>
-                <p class="text-slate-400 text-sm">Simulation sécurisée — Aucun prélèvement réel</p>
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Finaliser votre paiement</h2>
+                <p class="text-gray-500 dark:text-slate-400 text-sm">Simulation sécurisée — Aucun prélèvement réel</p>
             </div>
 
             <!-- Selected Plan Summary -->
-            <div class="bg-slate-900/60 backdrop-blur-xl border border-slate-800 rounded-2xl p-5 mb-6 flex items-center justify-between">
+            <div class="theme-card rounded-3xl p-8 mb-8 opacity-0 animate-fade-in-up flex items-center justify-between">
                 <div class="flex items-center space-x-4">
                     <div class="w-12 h-12 rounded-xl flex items-center justify-center"
                          :class="{
@@ -293,12 +467,12 @@
                            }"></i>
                     </div>
                     <div>
-                        <p class="font-bold text-white" x-text="'Plan ' + planName"></p>
+                        <p class="font-bold text-gray-900 dark:text-white" x-text="'Plan ' + planName"></p>
                         <p class="text-xs text-slate-500">Abonnement mensuel</p>
                     </div>
                 </div>
                 <div class="text-right">
-                    <p class="text-xl font-bold text-white"><span x-text="planPrice"></span> <span class="text-sm text-slate-400">FCFA</span></p>
+                    <p class="text-xl font-bold text-gray-900 dark:text-white"><span x-text="planPrice"></span> <span class="text-sm text-gray-500 dark:text-slate-400">FCFA</span></p>
                     <button @click="step = 1" class="text-xs text-emerald-400 hover:text-emerald-300 transition mt-1">
                         <i class="fa-solid fa-arrow-left mr-1"></i>Changer de plan
                     </button>
@@ -306,9 +480,9 @@
             </div>
 
             <!-- Payment Form -->
-            <div class="bg-slate-900/60 backdrop-blur-xl border border-slate-800 rounded-2xl p-8 glow">
+            <div class="theme-card rounded-2xl p-8 glow">
                 <div class="flex items-center justify-between mb-6">
-                    <h3 class="font-semibold text-white"><i class="fa-solid fa-credit-card text-emerald-400 mr-2"></i>Informations de Paiement</h3>
+                    <h3 class="font-semibold text-gray-900 dark:text-white"><i class="fa-solid fa-credit-card text-emerald-400 mr-2"></i>Informations de Paiement</h3>
                     <div class="flex space-x-2">
                         <i class="fa-brands fa-cc-visa text-2xl text-slate-500"></i>
                         <i class="fa-brands fa-cc-mastercard text-2xl text-slate-500"></i>
@@ -324,7 +498,7 @@
                         <label class="block text-sm font-semibold text-slate-300 mb-2">Numéro de Carte</label>
                         <div class="relative">
                             <input type="text" name="card_number" x-model="cardNumber" @input="formatCardInput()" maxlength="19"
-                                class="w-full px-4 py-3 pl-12 bg-slate-800/80 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none glow-input transition font-mono tracking-wider"
+                                class="w-full px-4 py-3 pl-12 bg-slate-800/80 border border-slate-700 rounded-xl text-gray-900 dark:text-white placeholder-slate-500 focus:outline-none glow-input transition font-mono tracking-wider"
                                 placeholder="4242 4242 4242 4242" required>
                             <i class="fa-solid fa-credit-card absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-500"></i>
                         </div>
@@ -335,14 +509,14 @@
                         <div>
                             <label class="block text-sm font-semibold text-slate-300 mb-2">Expiration</label>
                             <input type="text" name="card_expiry" x-model="cardExpiry" @input="formatExpiryInput()" maxlength="5"
-                                class="w-full px-4 py-3 bg-slate-800/80 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none glow-input transition font-mono"
+                                class="w-full px-4 py-3 bg-slate-800/80 border border-slate-700 rounded-xl text-gray-900 dark:text-white placeholder-slate-500 focus:outline-none glow-input transition font-mono"
                                 placeholder="12/28" required>
                         </div>
                         <div>
                             <label class="block text-sm font-semibold text-slate-300 mb-2">CVV</label>
                             <div class="relative">
                                 <input type="password" name="card_cvv" x-model="cardCvv" maxlength="3"
-                                    class="w-full px-4 py-3 pr-10 bg-slate-800/80 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none glow-input transition font-mono"
+                                    class="w-full px-4 py-3 pr-10 bg-slate-800/80 border border-slate-700 rounded-xl text-gray-900 dark:text-white placeholder-slate-500 focus:outline-none glow-input transition font-mono"
                                     placeholder="•••" required>
                                 <i class="fa-solid fa-lock absolute right-4 top-1/2 transform -translate-y-1/2 text-slate-500 text-xs"></i>
                             </div>
@@ -352,7 +526,7 @@
                     <!-- Security notice -->
                     <div class="bg-emerald-500/5 border border-emerald-500/20 rounded-xl p-3 flex items-start space-x-3">
                         <i class="fa-solid fa-shield-halved text-emerald-400 mt-0.5"></i>
-                        <div class="text-xs text-slate-400">
+                        <div class="text-xs text-gray-500 dark:text-slate-400">
                             <p class="font-semibold text-emerald-400 mb-0.5">Simulation Sécurisée</p>
                             <p>Ceci est une simulation de paiement. Aucune donnée bancaire n'est réellement traitée. Utilisez n'importe quel numéro de carte fictif.</p>
                         </div>

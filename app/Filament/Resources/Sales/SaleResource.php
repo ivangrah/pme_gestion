@@ -70,7 +70,7 @@ class SaleResource extends Resource
                         ->visible(fn (Get $get) => in_array($get('statut_paiement'), ['PAYE', 'PARTIEL']))
                         ->required(fn (Get $get) => in_array($get('statut_paiement'), ['PAYE', 'PARTIEL']))
                         ->dehydrated(false),
-                ])->columns(2),
+                ])->columns(['sm' => 1, 'md' => 2]),
                 Section::make()->schema([
                     Repeater::make('items')
                         ->label('Articles vendus')
@@ -119,7 +119,7 @@ class SaleResource extends Resource
                         ->label('Montant Encaissé')
                         ->numeric()
                         ->default(0.00),
-                ])->columns(4),
+                ])->columns(['sm' => 1, 'md' => 2, 'lg' => 4]),
             ]);
     }
 
@@ -144,6 +144,8 @@ class SaleResource extends Resource
                         'PAYE' => 'success',
                         'CREDIT' => 'danger',
                         'PARTIEL' => 'warning',
+                        'ANNULE' => 'gray',
+                        default => 'gray',
                     }),
                 Tables\Columns\TextColumn::make('payments.mode_paiement')
                     ->label('Moyen(s) de Paiement')

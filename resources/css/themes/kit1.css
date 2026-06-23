@@ -1,0 +1,113 @@
+/* KIT 1: GLASSMORPHISM */
+:root {
+    --kit1-bg1: #0A2A1F;
+    --kit1-bg2: #0D3B2E;
+    --kit1-neon: #00E676;
+    --kit1-teal: #1DE9B6;
+    --kit1-glass-bg: rgba(255, 255, 255, 0.08);
+    --kit1-glass-border: rgba(255, 255, 255, 0.15);
+    --kit1-text-main: #FFFFFF;
+    --kit1-text-muted: rgba(255, 255, 255, 0.6);
+}
+
+.dark {
+    --kit1-bg1: #061A12;
+    --kit1-bg2: #061A12;
+    --kit1-glass-bg: rgba(255, 255, 255, 0.04);
+}
+
+/* Base Body Application */
+body.theme-kit1 {
+    background: linear-gradient(135deg, var(--kit1-bg1) 0%, var(--kit1-bg2) 100%) !important;
+    background-attachment: fixed !important;
+    color: var(--kit1-text-main) !important;
+    font-family: 'Inter', sans-serif !important;
+}
+
+body.theme-kit1 .fi-main {
+    background: transparent !important;
+}
+
+/* Sidebar Overrides */
+body.theme-kit1 .fi-sidebar {
+    background: var(--kit1-glass-bg) !important;
+    backdrop-filter: blur(20px) !important;
+    border-right: 1px solid var(--kit1-glass-border) !important;
+}
+
+body.theme-kit1 .fi-sidebar-item-active {
+    background: rgba(0, 230, 118, 0.2) !important;
+    color: var(--kit1-neon) !important;
+    border-radius: 12px;
+}
+
+body.theme-kit1 .fi-sidebar-item-label {
+    color: var(--kit1-text-main) !important;
+}
+
+body.theme-kit1 .fi-sidebar-item-icon {
+    color: var(--kit1-teal) !important;
+}
+
+/* Topbar Overrides */
+body.theme-kit1 .fi-topbar {
+    background: var(--kit1-glass-bg) !important;
+    backdrop-filter: blur(20px) !important;
+    border-bottom: 1px solid var(--kit1-glass-border) !important;
+}
+
+/* Cards & Stats Overrides */
+body.theme-kit1 .fi-wi-stats-overview-stat,
+body.theme-kit1 .fi-wi-widget,
+body.theme-kit1 .fi-ta-ctn,
+body.theme-kit1 .fi-section {
+    background: var(--kit1-glass-bg) !important;
+    backdrop-filter: blur(20px) !important;
+    border: 1px solid var(--kit1-glass-border) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Tables */
+body.theme-kit1 .fi-ta-header, 
+body.theme-kit1 .fi-ta-content {
+    background: transparent !important;
+    color: var(--kit1-text-main) !important;
+}
+
+body.theme-kit1 .fi-ta-row:nth-child(even) {
+    background: rgba(255, 255, 255, 0.02) !important;
+}
+
+body.theme-kit1 .fi-ta-row:hover {
+    background: rgba(255, 255, 255, 0.05) !important;
+}
+
+body.theme-kit1 td, body.theme-kit1 th {
+    border-color: var(--kit1-glass-border) !important;
+    color: var(--kit1-text-main) !important;
+}
+
+body.theme-kit1 .text-gray-500, body.theme-kit1 .text-gray-600 {
+    color: var(--kit1-text-muted) !important;
+}
+
+/* Buttons */
+body.theme-kit1 .fi-btn-primary {
+    background: var(--kit1-neon) !important;
+    color: #000 !important;
+    box-shadow: 0 0 15px rgba(0, 230, 118, 0.4) !important;
+}
+
+body.theme-kit1 .fi-btn-primary:hover {
+    background: var(--kit1-teal) !important;
+    box-shadow: 0 0 25px rgba(0, 230, 118, 0.6) !important;
+}
+
+/* Modals & Dropdowns */
+body.theme-kit1 .fi-modal-window,
+body.theme-kit1 .fi-dropdown-panel {
+    background: var(--kit1-bg1) !important;
+    backdrop-filter: blur(30px) !important;
+    border: 1px solid var(--kit1-glass-border) !important;
+}

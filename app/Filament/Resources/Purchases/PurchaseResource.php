@@ -60,7 +60,7 @@ class PurchaseResource extends Resource
                             'PARTIEL' => 'Règlement Partiel',
                         ])
                         ->required(),
-                ])->columns(2),
+                ])->columns(['sm' => 1, 'md' => 2]),
                 Section::make()->schema([
                     Repeater::make('items')
                         ->label('Articles achetés')
@@ -96,7 +96,7 @@ class PurchaseResource extends Resource
                         ->label('Montant Immédiatement Réglé')
                         ->numeric()
                         ->default(0.00),
-                ])->columns(2),
+                ])->columns(['sm' => 1, 'md' => 2]),
             ]);
     }
 

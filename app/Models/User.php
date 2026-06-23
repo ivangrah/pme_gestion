@@ -23,6 +23,8 @@ class User extends Authenticatable implements FilamentUser, HasTenants
         'email',
         'password',
         'role',
+        'theme',
+        'dark_mode',
     ];
 
     protected $hidden = [
@@ -33,6 +35,7 @@ class User extends Authenticatable implements FilamentUser, HasTenants
     protected $casts = [
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
+        'dark_mode' => 'boolean',
     ];
 
     public function entreprise()

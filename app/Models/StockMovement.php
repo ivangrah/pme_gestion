@@ -9,6 +9,7 @@ class StockMovement extends Model
 {
     use Auditable;
     protected $fillable = [
+        'entreprise_id',
         'product_id',
         'depot_source_id',
         'depot_dest_id',
@@ -20,6 +21,11 @@ class StockMovement extends Model
     protected $casts = [
         'quantite' => 'decimal:4',
     ];
+
+    public function entreprise()
+    {
+        return $this->belongsTo(Entreprise::class);
+    }
 
     public function product()
     {

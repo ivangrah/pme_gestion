@@ -1,0 +1,116 @@
+/* KIT 2: CLEAN PROFESSIONAL */
+:root {
+    --kit2-navy: #0F1E2D;
+    --kit2-navy-dark: #010409;
+    --kit2-bg: #F4F6FA;
+    --kit2-darkbg: #0D1117;
+    --kit2-card: #FFFFFF;
+    --kit2-darkcard: #161B22;
+    --kit2-accent: #00C875;
+    --kit2-text: #1A1A2E;
+    --kit2-text-muted: #4A5568;
+    --kit2-border: #E2E8F0;
+}
+
+.dark {
+    --kit2-bg: var(--kit2-darkbg);
+    --kit2-card: var(--kit2-darkcard);
+    --kit2-navy: var(--kit2-navy-dark);
+    --kit2-text: #E6EDF3;
+    --kit2-text-muted: #8B949E;
+    --kit2-border: #30363D;
+}
+
+/* Base Body Application */
+body.theme-kit2 {
+    background-color: var(--kit2-bg) !important;
+    color: var(--kit2-text) !important;
+    font-family: 'Inter', sans-serif !important;
+}
+
+body.theme-kit2 .fi-main {
+    background: transparent !important;
+}
+
+/* Sidebar Overrides */
+body.theme-kit2 .fi-sidebar {
+    background-color: var(--kit2-navy) !important;
+    border-right: none !important;
+}
+
+body.theme-kit2 .fi-sidebar-item-active {
+    background-color: rgba(0, 200, 117, 0.1) !important;
+    border-left: 4px solid var(--kit2-accent) !important;
+    border-radius: 0 !important;
+}
+
+body.theme-kit2 .fi-sidebar-item-label {
+    color: #FFFFFF !important;
+}
+
+body.theme-kit2 .fi-sidebar-item-icon {
+    color: #FFFFFF !important;
+}
+
+body.theme-kit2 .fi-sidebar-item-active .fi-sidebar-item-icon,
+body.theme-kit2 .fi-sidebar-item-active .fi-sidebar-item-label {
+    color: var(--kit2-accent) !important;
+}
+
+/* Topbar Overrides */
+body.theme-kit2 .fi-topbar {
+    background-color: var(--kit2-card) !important;
+    border-bottom: 1px solid var(--kit2-border) !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06) !important;
+}
+
+/* Cards & Stats Overrides */
+body.theme-kit2 .fi-wi-stats-overview-stat,
+body.theme-kit2 .fi-wi-widget,
+body.theme-kit2 .fi-ta-ctn,
+body.theme-kit2 .fi-section {
+    background-color: var(--kit2-card) !important;
+    border: 1px solid var(--kit2-border) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.08) !important;
+}
+
+/* Tables */
+body.theme-kit2 .fi-ta-header {
+    background-color: var(--kit2-navy) !important;
+}
+
+body.theme-kit2 .fi-ta-header th {
+    color: #FFFFFF !important;
+}
+
+body.theme-kit2 .fi-ta-row:nth-child(even) {
+    background-color: var(--kit2-bg) !important;
+}
+
+body.theme-kit2 td, body.theme-kit2 th {
+    border-color: var(--kit2-border) !important;
+    color: var(--kit2-text) !important;
+}
+
+body.theme-kit2 .text-gray-500, body.theme-kit2 .text-gray-600 {
+    color: var(--kit2-text-muted) !important;
+}
+
+/* Buttons */
+body.theme-kit2 .fi-btn-primary {
+    background-color: var(--kit2-accent) !important;
+    color: #FFFFFF !important;
+    border-radius: 8px !important;
+}
+
+body.theme-kit2 .fi-btn-primary:hover {
+    background-color: #00A86B !important;
+}
+
+/* Modals & Dropdowns */
+body.theme-kit2 .fi-modal-window,
+body.theme-kit2 .fi-dropdown-panel {
+    background-color: var(--kit2-card) !important;
+    border: 1px solid var(--kit2-border) !important;
+}

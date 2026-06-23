@@ -106,6 +106,16 @@ class UserResource extends Resource
             ])
             ->filters([])
             ->actions([
+                \Filament\Actions\Action::make('impersonate')
+                    ->label('Connecter en tant que')
+                    ->icon('heroicon-o-arrow-right-on-rectangle')
+                    ->color('gray')
+                    ->hidden(fn ($record) => $record->id === auth()->id() || $record->isSuperAdmin())
+                    ->action(function ($record) {
+                        session()->put('impersonate', auth()->id());
+                        auth()->login($record);
+                        return redirect('/');
+                    }),
                 EditAction::make(),
                 DeleteAction::make()
                     ->hidden(fn ($record) =>

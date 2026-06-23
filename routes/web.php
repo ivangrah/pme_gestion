@@ -19,6 +19,13 @@ Route::post('/register', [RegisterController::class, 'register']);
 Route::get('/subscribe/{user}', [SubscriptionController::class, 'show'])->name('subscribe.show');
 Route::post('/subscribe/{user}', [SubscriptionController::class, 'processPayment'])->name('subscribe.process');
 
+Route::get('/leave-impersonation', function () {
+    if (session()->has('impersonate')) {
+        auth()->loginUsingId(session()->pull('impersonate'));
+    }
+    return redirect('/');
+})->name('leave-impersonation');
+
 Route::get('/print-invoice/{id}', function ($id) {
     $sale = Sale::with(['client', 'items.product'])->findOrFail($id);
 

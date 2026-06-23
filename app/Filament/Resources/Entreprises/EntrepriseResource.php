@@ -40,7 +40,7 @@ class EntrepriseResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\Section::make('Informations de l\'Entreprise')
+                \Filament\Schemas\Components\Section::make('Informations de l\'Entreprise')
                     ->schema([
                         Forms\Components\TextInput::make('nom')
                             ->label('Nom de l\'Entreprise')
@@ -65,7 +65,7 @@ class EntrepriseResource extends Resource
                             ->nullable(),
                     ])->columns(2),
 
-                Forms\Components\Section::make('Connexion Directe (Super Admin)')
+                \Filament\Schemas\Components\Section::make('Connexion Directe (Super Admin)')
                     ->description('Créer un compte administrateur pour cette entreprise afin d\'y accéder directement.')
                     ->schema([
                         Forms\Components\Placeholder::make('users_count')

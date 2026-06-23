@@ -25,7 +25,7 @@
 <body class="bg-slate-50 min-h-screen py-10">
 
     @php
-        $settings = \App\Models\Setting::getSettings();
+        $settings = \App\Models\Setting::getSettings($sale->entreprise_id);
     @endphp
 
     <div class="max-w-3xl mx-auto bg-white p-8 rounded-2xl shadow-lg border border-slate-100 relative">
