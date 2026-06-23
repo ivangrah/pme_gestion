@@ -33,7 +33,10 @@ class SessionCaisseResource extends Resource
     public static function getEloquentQuery(): Builder
     {
         $query = parent::getEloquentQuery();
-        if (auth()->user()->isCaissier()) {
+        
+        if (auth()->user()?->isSuperAdmin()) {
+            $query->withoutGlobalScopes();
+        } elseif (auth()->user()?->isCaissier()) {
             $query->where('user_id', auth()->id());
         }
 
@@ -50,6 +53,7 @@ class SessionCaisseResource extends Resource
                         ->options(User::where('role', 'caissier')->orWhere('role', 'admin')->orWhere('role', 'gerant')->pluck('name', 'id'))
                         ->default(fn () => auth()->id())
                         ->disabled(fn () => ! auth()->user()->isAdmin() && ! auth()->user()->isGerant())
+                        ->dehydrated()
                         ->required(),
                     Forms\Components\TextInput::make('fond_caisse_initial')
                         ->label('Fond de Caisse Initial')
@@ -75,7 +79,12 @@ class SessionCaisseResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('id')->label('N° Session'),
-                Tables\Columns\TextColumn::make('user.name')->label('Caissier'),
+                Tables\Columns\TextColumn::make('entreprise.nom')
+                    ->label('Entreprise')
+                    ->visible(fn () => auth()->user()->isSuperAdmin())
+                    ->searchable()
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('user.name')->label('Caissier')->searchable(),
                 Tables\Columns\TextColumn::make('date_ouverture')->label('Ouvert le')->dateTime(),
                 Tables\Columns\TextColumn::make('date_cloture')->label('Clôturé le')->dateTime(),
                 Tables\Columns\TextColumn::make('fond_caisse_initial')->label('Fond Initial')->money('XOF'),
@@ -109,6 +118,7 @@ class SessionCaisseResource extends Resource
                         $record->save();
 
                         AuditLog::create([
+                            'entreprise_id' => auth()->user()?->entreprise_id,
                             'user_id' => auth()->id(),
                             'action' => 'CLOTURE_CAISSE',
                             'description' => "Clôture de la caisse session #{$record->id} par l'utilisateur. Solde déclaré : {$data['solde_cloture_declare']} FCFA.",

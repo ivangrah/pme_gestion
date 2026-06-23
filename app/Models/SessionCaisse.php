@@ -27,6 +27,15 @@ class SessionCaisse extends Model
         'solde_cloture_declare' => 'decimal:2',
     ];
 
+    protected static function booted()
+    {
+        static::creating(function ($model) {
+            if (auth()->check() && !$model->entreprise_id) {
+                $model->entreprise_id = auth()->user()->entreprise_id;
+            }
+        });
+    }
+
     public function user()
     {
         return $this->belongsTo(User::class);

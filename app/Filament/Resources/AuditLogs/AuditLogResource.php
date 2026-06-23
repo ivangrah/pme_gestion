@@ -54,6 +54,11 @@ class AuditLogResource extends Resource
     {
         return $table
             ->columns([
+                Tables\Columns\TextColumn::make('entreprise.nom')
+                    ->label('Entreprise')
+                    ->visible(fn () => auth()->user()->isSuperAdmin())
+                    ->searchable()
+                    ->sortable(),
                 Tables\Columns\TextColumn::make('user.name')->label('Utilisateur')->searchable(),
                 Tables\Columns\TextColumn::make('action')
                     ->label('Action')

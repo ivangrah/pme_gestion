@@ -105,3 +105,9 @@ Route::post('/admin/send-user-report', function (Request $request) {
 
     return response()->json(['success' => 'Votre rapport d\'activité a été envoyé avec succès !']);
 })->name('send-user-report');
+
+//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
+//git add .
+//git commit -m "Description de ma modification"
+//git push
+//cd /var/www/commerce ./deploy.sh

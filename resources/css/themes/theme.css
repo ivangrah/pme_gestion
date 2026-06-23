@@ -26,13 +26,13 @@
     --input-border: #D1D5DB;
     --input-radius: 8px;
     
-    --btn-bg: #4F46E5;
+    --btn-bg: #b5b5b5;
     --btn-radius: 8px;
     
     --table-header-bg: #F3F4F6;
     --table-row-even: #FAFAFA;
     --table-row-odd: #FFFFFF;
-    --table-border: #E5E7EB;
+    --table-border: #1b456f;
 }
 
 body.theme-glass {
@@ -133,11 +133,11 @@ body.theme-glass .theme-orbs {
 }
 
 .fi-sidebar-item-label, .fi-sidebar-item-icon {
-    color: rgba(255, 255, 255, 0.85) !important;
+    color: #acacac !important;
 }
 
 .fi-sidebar-group-label {
-    color: rgba(255, 255, 255, 0.5) !important;
+    color: rgba(204, 204, 204, 0.5) !important;
 }
 
 .fi-sidebar-item-active .fi-sidebar-item-label, 
@@ -155,7 +155,6 @@ body.theme-minimal .fi-sidebar-item-btn:hover,
 body.theme-minimal .fi-sidebar-item-active > a,
 body.theme-minimal a.fi-sidebar-item-btn:hover {
     background-color: rgba(255, 255, 255, 0.9) !important;
-    background: rgba(255, 255, 255, 0.9) !important;
     border-radius: 8px !important;
 }
 
@@ -232,7 +231,7 @@ body:not(.theme-glass) .fi-simple-layout-header .text-gray-700 {
 
 /* Modifier la couleur du panier d'articles (Repeater) en gris au lieu de blanc */
 .fi-fo-repeater-item {
-    background-color: #F3F4F6 !important; /* Gris clair */
+    background-color: #e2eafc !important; /* Gris clair */
     border: 1px solid #E5E7EB !important;
 }
 body.theme-glass .fi-fo-repeater-item {
@@ -254,9 +253,27 @@ p, span, .text-gray-500, .text-gray-400, .text-gray-300,
 /* ========================================================= */
 /* TABLES                                                    */
 /* ========================================================= */
-.fi-ta-header, .fi-ta-header-cell {
+.fi-ta-header, .fi-ta-header-cell, table thead th, .fi-ta-header-cell > div, .fi-ta-header-cell button {
     background: var(--table-header-bg) !important;
+    background-color: var(--table-header-bg) !important;
     color: var(--text-primary) !important;
+}
+
+body.theme-glass .fi-ta-header-cell,
+body.theme-glass table thead,
+body.theme-glass table thead tr,
+body.theme-glass table thead th,
+body.theme-glass .fi-ta-header-cell > div,
+body.theme-glass .fi-ta-header-cell button {
+    background: rgba(46, 204, 113, 0.1) !important;
+    background-color: rgba(46, 204, 113, 0.1) !important;
+}
+
+body.theme-glass table,
+body.theme-glass .fi-ta-table,
+body.theme-glass .fi-ta-content {
+    background: transparent !important;
+    background-color: transparent !important;
 }
 
 .fi-ta-row:nth-child(even) {
@@ -269,7 +286,7 @@ p, span, .text-gray-500, .text-gray-400, .text-gray-300,
 
 td, th, .fi-ta-row {
     border-color: var(--table-border) !important;
-    color: var(--text-primary) !important;
+    color: black;
 }
 
 /* ========================================================= */
@@ -292,7 +309,7 @@ td, th, .fi-ta-row {
     border-radius: var(--input-radius) !important;
 }
 
-/* Forcer les placeholders et textes des champs (Demande utilisateur) */
+/* Forcer les placeholders et textes des champs */
 body.theme-glass input::placeholder,
 body.theme-glass textarea::placeholder,
 body.theme-glass .fi-select-input::placeholder {
@@ -307,11 +324,13 @@ body.theme-glass input,
 body.theme-glass select,
 body.theme-glass .choices__input {
     color: #000000 !important;
+    background: rgba(46, 204, 113, 0.1) !important;
 }
 
 body.theme-glass .fi-input-wrapper,
 body.theme-glass .fi-select-input {
-    background: rgba(255, 255, 255, 0.6) !important;
+    background: rgba(46, 204, 113, 0.1) !important;
+    background-color: rgba(46, 204, 113, 0.1) !important;
 }
 
 /* Force les éléments internes du Select à être transparents pour laisser voir le fond du wrapper */

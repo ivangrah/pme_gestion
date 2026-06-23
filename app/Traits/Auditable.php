@@ -49,6 +49,7 @@ trait Auditable
             };
             
             AuditLog::create([
+                'entreprise_id' => Auth::user()?->entreprise_id,
                 'user_id' => Auth::id(),
                 'action' => $action . '_' . strtoupper($className),
                 'description' => "Le/La {$className} ({$identifier}) a été {$actionText} par " . Auth::user()->name . ".",

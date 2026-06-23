@@ -219,6 +219,7 @@ class PurchaseResource extends Resource
 
                         // 7. Enregistrer le log d'audit
                         AuditLog::create([
+                            'entreprise_id' => auth()->user()?->entreprise_id,
                             'user_id' => auth()->id(),
                             'action' => 'MISE_A_JOUR_APPROVISIONNEMENT',
                             'description' => "Mise à jour de l'approvisionnement #{$record->numero_achat} par l'utilisateur.",

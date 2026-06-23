@@ -37,7 +37,11 @@ class AdminPanelProvider extends PanelProvider
                 PanelsRenderHook::GLOBAL_SEARCH_BEFORE,
                 fn () => view('filament.topbar-ticker'),
             )
-            ->defaultThemeMode(\Filament\Enums\ThemeMode::Light)
+            ->defaultThemeMode(
+                (now()->hour >= 19 || now()->hour < 7) 
+                    ? \Filament\Enums\ThemeMode::Dark 
+                    : \Filament\Enums\ThemeMode::Light
+            )
             ->colors([
                 'primary' => '#0F4A86',
             ])
@@ -71,23 +75,6 @@ class AdminPanelProvider extends PanelProvider
                                 document.addEventListener('DOMContentLoaded', function() {
                                     document.body.classList.add('theme-' + theme);
                                 });
-
-                                // Mode Jour/Nuit Automatique en fonction de l'heure
-                                var hour = new Date().getHours();
-                                // Nuit entre 19h et 7h du matin
-                                var isNight = (hour >= 19 || hour < 7);
-                                var newMode = isNight ? 'dark' : 'light';
-                                
-                                // On force le thème Filament dans le localStorage avant que Filament ne se charge
-                                if (localStorage.getItem('theme') !== newMode) {
-                                    localStorage.setItem('theme', newMode);
-                                    // Si on est déjà sur la page, on applique la classe immédiatement pour éviter le flash
-                                    if (isNight) {
-                                        document.documentElement.classList.add('dark');
-                                    } else {
-                                        document.documentElement.classList.remove('dark');
-                                    }
-                                }
                             })();
                         </script>
                     ";
